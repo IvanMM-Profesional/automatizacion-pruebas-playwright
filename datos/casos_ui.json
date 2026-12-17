@@ -1,0 +1,36 @@
+{
+  "_descripcion": "Datos de prueba y valores esperados, separados del código de las pruebas.",
+  "casillas": {
+    "numero": 2,
+    "estado_inicial": [false, true]
+  },
+  "desplegable": {
+    "opciones": ["Option 1", "Option 2"]
+  },
+  "carga_dinamica": {
+    "mensaje_esperado": "Hello World!"
+  },
+  "elementos": {
+    "anadir": 3
+  },
+  "tablas": {
+    "cabeceras_obligatorias": ["Last Name", "First Name", "Due"],
+    "columna_importe": "Due",
+    "filas": 4,
+    "total_importe": 251.0
+  },
+  "alertas": {
+    "mensaje_alerta": "I am a JS Alert",
+    "resultado_alerta": "You successfully clicked an alert",
+    "resultado_confirmar_aceptar": "You clicked: Ok",
+    "resultado_confirmar_cancelar": "You clicked: Cancel",
+    "texto_prompt": "texto de prueba",
+    "resultado_prompt": "You entered: texto de prueba"
+  },
+  "login": {
+    "usuario_inexistente": "usuario-que-no-existe",
+    "clave_cualquiera": "valor-de-prueba",
+    "aviso_usuario_invalido": "Your username is invalid!",
+    "aviso_entrada_correcta": "You logged into a secure area!"
+  }
+}

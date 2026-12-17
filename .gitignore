@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Informes y evidencias generados en cada ejecución
+informes/
+test-results/
+
+# Casos propuestos pendientes de revisión (se versionan solo los aprobados)
+casos/propuestos/
+
+# Navegadores locales de Playwright
+ms-playwright/
+
+# Sistema y editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
