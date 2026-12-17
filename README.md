@@ -1,13 +1,13 @@
 # Automatización de pruebas web con gobierno de la automatización
 
-> *Web test automation with Python and Playwright (page objects, separated test data, HTML reporting, CI-ready), framed by an explicit automation governance model.*
-> *Includes an AI-assisted test-case generator whose output is never added without human review.*
+> *Automatización de pruebas web con Python y Playwright (objetos de página, datos de prueba separados, informes en HTML y lista para integración continua), dentro de un modelo explícito de gobierno de la automatización.*
+> *Incluye un generador de casos de prueba asistido por IA: ningún caso que propone se añade sin revisión humana.*
 
 ---
 
 ## Resumen
 
-Suite de pruebas automáticas de interfaz construida con Python, Playwright y pytest contra un sitio público pensado para practicar automatización. El código es pequeño a propósito.
+Batería de pruebas automáticas de interfaz construida con Python, Playwright y pytest contra un sitio público pensado para practicar automatización. El código es pequeño a propósito.
 
 Lo importante del repositorio es el **modelo de gobierno** que lo rodea:
 - qué se automatiza y qué no;
@@ -18,7 +18,7 @@ Lo importante del repositorio es el **modelo de gobierno** que lo rodea:
 ## Problema
 
 En muchas organizaciones, la automatización de pruebas crece sin criterio. Los síntomas habituales son:
-- suites lentas e inestables;
+- baterías lentas e inestables;
 - casos que nadie mantiene;
 - poca relación con los requisitos;
 - dudas sobre qué aporta respecto a las pruebas manuales.
@@ -28,20 +28,20 @@ La IA generativa añade un riesgo nuevo: incorporar casos generados automáticam
 ## Solución
 
 - **Arquitectura mantenible:**
-  - page objects que concentran los selectores;
+  - objetos de página que concentran los selectores;
   - datos de prueba y valores esperados en `datos/`, separados del código;
   - esperas a estados observables, nunca pausas fijas;
   - informe HTML con evidencias de los fallos (captura y traza).
 - **Gobierno explícito:** criterios de automatización, métricas y encaje con UAT y no regresión (ver más abajo).
 - **IA con revisión humana obligatoria:** un generador propone casos a partir de una historia de usuario, pero solo los casos aprobados por una persona identificada pasan al repertorio.
-- **Preparado para CI:** workflow de GitHub Actions con un trabajo de pruebas unitarias y otro de pruebas de interfaz que publica el informe como artefacto.
+- **Preparado para integración continua:** flujo de GitHub Actions con un trabajo de pruebas unitarias y otro de pruebas de interfaz que publica el informe como artefacto.
 
 ## Arquitectura
 
 ```mermaid
 flowchart LR
     subgraph Pruebas
-        T[tests/ui] --> PO[paginas/<br/>page objects]
+        T[tests/ui] --> PO[paginas/<br/>objetos de página]
         T --> D[datos/casos_ui.json]
         U[tests/unitarias]
     end
@@ -62,7 +62,7 @@ flowchart LR
 
 | Carpeta | Contenido |
 |---|---|
-| `paginas/` | Page objects: casillas, desplegable, carga dinámica, elementos, tablas, alertas y acceso. |
+| `paginas/` | Objetos de página: casillas, desplegable, carga dinámica, elementos, tablas, alertas y acceso. |
 | `datos/` | Valores esperados e historias de usuario de ejemplo. |
 | `tests/ui/` | Pruebas de interfaz (marca `ui`). Un subconjunto lleva además la marca `regresion`. |
 | `tests/unitarias/` | Pruebas del generador de casos, sin navegador ni red (marca `unitaria`). |
@@ -75,9 +75,9 @@ flowchart LR
 ### Estrategia
 
 - **Pirámide de pruebas:** la mayor parte de la lógica se valida por debajo de la interfaz. La interfaz se reserva para recorridos críticos y para comportamientos que solo existen en el navegador (diálogos, carga asíncrona, ordenación en cliente).
-- **Suites por objetivo:**
+- **Baterías por objetivo:**
   - `regresion` es el conjunto mínimo que debe pasar antes de cada entrega;
-  - `ui` es la suite funcional completa;
+  - `ui` es la batería funcional completa;
   - `unitaria` cubre el código propio.
 - **Trazabilidad:** cada caso aprobado conserva el criterio de aceptación literal del que nace, así que se puede vincular a su requisito en la herramienta de gestión de pruebas (por ejemplo, HP ALM o Jira).
 
@@ -97,17 +97,17 @@ flowchart LR
 |---|---|
 | Cobertura de no regresión automatizada (casos automatizados / casos de regresión priorizados) | Saber cuánto del riesgo conocido está protegido. |
 | Tasa de éxito por ejecución | Detectar regresiones. |
-| Tasa de inestabilidad (pruebas que fallan y pasan sin cambios) | Mantener la confianza en la suite. El objetivo es cero. |
-| Duración de la suite de regresión | Que quepa en el ciclo de entrega. |
+| Tasa de inestabilidad (pruebas que fallan y pasan sin cambios) | Mantener la confianza en la batería. El objetivo es cero. |
+| Duración de la batería de regresión | Que quepa en el ciclo de entrega. |
 | Defectos detectados por la automatización frente a los de UAT y producción | Medir la eficacia real. |
 | Esfuerzo de mantenimiento por ciclo | Decidir si un caso sigue mereciendo estar automatizado. |
 | Casos generados con IA: tasa de aprobación y motivos de rechazo | Evaluar si el generador aporta valor. |
 
 ### Encaje con UAT y no regresión
 
-- **No regresión:** la suite automática protege lo que ya funcionaba, de forma que UAT no tenga que repetir comprobaciones mecánicas.
+- **No regresión:** la batería automática protege lo que ya funcionaba, de forma que UAT no tenga que repetir comprobaciones mecánicas.
 - **UAT:** se centra en validar con negocio que la solución resuelve la necesidad: flujos reales, criterios de aceptación y excepciones. Lo que UAT descubre y se repite pasa a ser candidato a automatizar.
-- **Ciclo:** historia → criterios de aceptación → casos (manuales o propuestos por IA y revisados) → automatización de los que cumplen los criterios → suite de regresión.
+- **Ciclo:** historia → criterios de aceptación → casos (manuales o propuestos por IA y revisados) → automatización de los que cumplen los criterios → batería de regresión.
 
 ### Uso de IA en la generación de casos
 
@@ -153,8 +153,8 @@ python -m herramientas.generar_casos revisar casos/propuestos/HU-001-carrito.jso
 ## Estado
 
 **Versión 1.0.0:**
-- suite estable en dos ejecuciones consecutivas en local;
-- workflow de CI preparado, pendiente de activarse al publicar;
+- batería estable en dos ejecuciones consecutivas en local;
+- flujo de integración continua preparado, pendiente de activarse al publicar;
 - generador probado en modo simulado; el modo con modelo real está implementado y no se ha ejecutado en este repositorio.
 
 Sitio objetivo y condiciones de uso: [docs/condiciones-del-sitio.md](docs/condiciones-del-sitio.md).
